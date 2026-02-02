@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@theme {
+    /* Primary – Deep Amethyst Purple */
+    --color-primary: #6D28D9;
+  
+    /* Secondary – Soft Turquoise */
+    --color-secondary: #2DD4BF;
+  
+    /* Light Surface – Mist Lavender */
+    --color-light: #F3F0FF;
+  
+    /* Highlight / Accent – Lavender Glow */
+    --color-highlight: #C4B5FD;
+  
+    /* Background – Frosted White */
+    --color-background: #F8FAFC;
+  
+    /* Text – Charcoal */
+    --color-text: #1F2933;
+  
+    /* Danger – Soft Rose */
+    --color-danger: #F43F5E;
+  }
+  
