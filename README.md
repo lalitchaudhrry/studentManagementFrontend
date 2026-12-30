@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Settings go in a `.env.local` file:
+The live site's settings are in `.env.production`. For your own computer, use a `.env.local` file:
 
 | Name | Meaning |
 | --- | --- |
