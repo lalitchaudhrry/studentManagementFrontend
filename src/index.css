@@ -1,24 +1,85 @@
 @import "tailwindcss";
+@import "@fontsource/rozha-one/400.css";
+@import "@fontsource/hind/400.css";
+@import "@fontsource/hind/500.css";
+@import "@fontsource/hind/600.css";
+
 @theme {
-    /* Primary – Deep Amethyst Purple */
-    --color-primary: #6D28D9;
-  
-    /* Secondary – Soft Turquoise */
-    --color-secondary: #2DD4BF;
-  
-    /* Light Surface – Mist Lavender */
-    --color-light: #F3F0FF;
-  
-    /* Highlight / Accent – Lavender Glow */
-    --color-highlight: #C4B5FD;
-  
-    /* Background – Frosted White */
-    --color-background: #F8FAFC;
-  
-    /* Text – Charcoal */
-    --color-text: #1F2933;
-  
-    /* Danger – Soft Rose */
-    --color-danger: #F43F5E;
+  --color-marigold: #ffc81e;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-cloud: #ececec;
+  --color-graphite: #555555;
+  --color-danger: #b42318;
+
+  --font-display: "Rozha One", Georgia, serif;
+  --font-body: "Hind", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
-  
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: wait; opacity: 0.6; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.875rem;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+  }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.375rem 1.375rem;
+    border: 2px solid var(--color-ink);
+    font-weight: 600;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn-dark { background: var(--color-ink); color: var(--color-paper); }
+  .btn-dark:hover { background: var(--color-paper); color: var(--color-ink); }
+  .btn-light { background: var(--color-paper); color: var(--color-ink); }
+  .btn-light:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-danger { background: var(--color-danger); border-color: var(--color-danger); color: var(--color-paper); }
+  .btn-danger:hover { background: var(--color-paper); color: var(--color-danger); }
+
+  /* Edit and delete open in the browser's own <dialog> */
+  .dialog {
+    margin: auto;
+    width: min(34rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 1.75rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+  }
+  .dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: dialog-in 0.22s ease-out; }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(12px); } }
+
+  /* Dots on the home page grow in, one after another */
+  .dot { animation: dot-in 0.35s ease-out backwards; animation-delay: calc(var(--i) * 25ms); }
+  @keyframes dot-in { from { transform: scale(0); } }
+}
