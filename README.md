@@ -24,7 +24,7 @@ The live site's settings are in `.env.production`. For your own computer, use a 
 
 | Name | Meaning |
 | --- | --- |
-| `VITE_API_URL` | Address of the backend, for example `http://localhost:9000` |
+| `VITE_STUDENT_API_URL` | Address of the backend, for example `http://localhost:9000` |
 | `VITE_DEMO_MODE` | `true` shows the "demo with made-up students" line in the footer |
 
 ## How the dotted picture works
