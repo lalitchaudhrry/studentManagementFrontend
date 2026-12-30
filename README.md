@@ -1,16 +1,36 @@
-# React + Vite
+# Student Portal (frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small website to add, find, edit and delete student records.
+It talks to the Spring Boot API in [studentManagementBackend](https://github.com/lalitchaudhrry/studentManagementBackend).
 
-Currently, two official plugins are available:
+**Built with:** React, React Router, Axios, Tailwind CSS, Vite
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Pages
 
-## React Compiler
+| Page | What it does |
+| --- | --- |
+| `/` | Search box, and a chart where every dot is one student |
+| `/students` | List with search, department and year filters, edit and delete |
+| `/add` | Form to add a student, with an error message under each wrong field |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The live site's settings are in `.env.production`. For your own computer, use a `.env.local` file:
+
+| Name | Meaning |
+| --- | --- |
+| `VITE_API_URL` | Address of the backend, for example `http://localhost:9000` |
+| `VITE_DEMO_MODE` | `true` shows the "demo with made-up students" line in the footer |
+
+## How the dotted picture works
+
+`src/components/Halftone.jsx` shrinks a picture until one pixel stands for one dot, reads how dark
+each pixel is, and draws a black circle of that size. Dark areas get big dots, light areas get small ones,
+like a printed newspaper photo. Visitors who ask for reduced motion see it without animation.
+
+Fonts: Rozha One and Hind (SIL Open Font License).

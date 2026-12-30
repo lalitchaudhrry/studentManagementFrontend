@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/hind": "^6.0.0",
+    "@fontsource/rozha-one": "^6.0.0",
     "@tailwindcss/vite": "^4.1.18",
     "axios": "^1.13.4",
     "react": "^19.2.0",
