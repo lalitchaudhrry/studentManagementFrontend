@@ -50,7 +50,7 @@ export default function HomePage() {
       <section className="bg-marigold px-5 sm:px-8">
         <div className="mx-auto grid max-w-6xl items-end gap-x-10 md:grid-cols-[1.1fr_1fr]">
           <div className="self-center pt-8 pb-6 md:py-16">
-            <h1 className="text-[clamp(3.4rem,8vw,6.6rem)] leading-[0.88]">
+            <h1 className="text-[clamp(3.4rem,7vw,5.9rem)] leading-[0.9] md:whitespace-nowrap">
               Look up<br /> any student
             </h1>
             <form onSubmit={handleSearch} role="search" className="mt-8 flex max-w-lg">
